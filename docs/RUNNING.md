@@ -78,9 +78,17 @@ python harness/generate.py --scenario research/scenarios/G2-B.json --reps 3
 
 ---
 
-## 4. 실험 Stage 2 미리보기: 결함 앱에서 실행
+## 4. 실험 Stage 2: 결함 앱에서 실행
 
-`harness/evaluate.py`는 아직 작성 전입니다. 그때까지는 수동으로 확인합니다.
+**자동 (권장):** 터미널 ①②를 모두 끄고(포트 3000/5173이 비어 있어야 함) 터미널 ③에서 실행합니다. 변형×결함 조합마다 하네스가 서버를 띄우고 끕니다.
+```powershell
+python harness/evaluate.py --runs <run_id> --plan             # 돌릴 조합 확인
+python harness/evaluate.py --runs <run_id> --manage-servers
+python harness/collect_outcomes.py                            # -> research/analysis/
+```
+이후 사람 검증과 분석 순서는 [harness/README.md](../harness/README.md)의 "Stage 2 이후"를 따릅니다.
+
+**수동:** 아래처럼 앱을 직접 띄운 뒤 `python harness/evaluate.py --runs <run_id>`를 실행하면, 실행 중인 앱의 변형·결함에 맞는 스위트만 평가합니다. 하네스 없이 확인하려면 아래 절차를 그대로 따릅니다.
 
 1. 터미널 ①②를 **같은 변형 + 결함**으로 다시 실행합니다. 도달 기록 경로는 절대 경로로 씁니다.
 ```powershell

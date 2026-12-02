@@ -80,7 +80,13 @@ export function researchRouter(hooks: ResearchHooks = {}): Router {
     res.status(204).end();
   });
   router.get("/info", (_req, res) => {
-    res.json({ variant: experiment.variant, fault: experiment.fault, reachLogEnabled: Boolean(experiment.reachLog) });
+    // reachLog: the harness reads reach markers from this file (Stage 2, harness/evaluate.py)
+    res.json({
+      variant: experiment.variant,
+      fault: experiment.fault,
+      reachLogEnabled: Boolean(experiment.reachLog),
+      reachLog: experiment.reachLog ? path.resolve(experiment.reachLog) : null,
+    });
   });
   // Frontend faults report reach through here (see frontend/src/research/experiment.ts).
   router.post("/reach", (req, res) => {
