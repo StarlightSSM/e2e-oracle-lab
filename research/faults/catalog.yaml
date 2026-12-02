@@ -29,7 +29,7 @@ faults:
 
   - id: F2
     name: 필터 조건 반전
-    example: '완료' 필터가 미완료 과제를 표시
+    example: "'완료' 필터가 미완료 과제를 표시"
     factor: state
     applicable_variants: [A, B, C, D]
     primary_analysis: true

@@ -1,0 +1,116 @@
+{
+  "eval_id": "verify-stage2-B-F1",
+  "started_at": "2026-12-03T00:11:22+09:00",
+  "evaluate_version": "0.1.0",
+  "note": "evaluate.py first end-to-end check vs manual preview 2026-11-12",
+  "mode": "managed",
+  "params": {
+    "retries": 2,
+    "reach_wait": 1.5,
+    "no_recheck_clean": false,
+    "base_url": "http://localhost:5173"
+  },
+  "stage1_runs": {
+    "pilot-g2-A-001": {
+      "model": "gemini-3.6-flash",
+      "model_versions_seen": [
+        "gemini-3.6-flash"
+      ],
+      "app_commit": "673cb86d04f9d922706c6d793975b90b2d934023",
+      "app_files_changed_since": [
+        "backend/src/app.ts",
+        "backend/src/db.ts",
+        "backend/src/research/experiment.ts",
+        "backend/src/routes/tasks.ts",
+        "backend/src/seed.ts",
+        "frontend/src/App.css",
+        "frontend/src/App.tsx",
+        "frontend/src/api.ts",
+        "frontend/src/assets/hero.png",
+        "frontend/src/assets/react.svg",
+        "frontend/src/assets/vite.svg",
+        "frontend/src/components/Layout.tsx",
+        "frontend/src/components/SummaryPanel.tsx",
+        "frontend/src/index.css",
+        "frontend/src/main.tsx",
+        "frontend/src/pages/HelpPage.tsx",
+        "frontend/src/pages/TasksPage.tsx",
+        "frontend/src/store/tasks.ts"
+      ]
+    },
+    "pilot-g2-B-001": {
+      "model": "gemini-3.6-flash",
+      "model_versions_seen": [
+        "gemini-3.6-flash"
+      ],
+      "app_commit": "673cb86d04f9d922706c6d793975b90b2d934023",
+      "app_files_changed_since": [
+        "backend/src/app.ts",
+        "backend/src/db.ts",
+        "backend/src/research/experiment.ts",
+        "backend/src/routes/tasks.ts",
+        "backend/src/seed.ts",
+        "frontend/src/App.css",
+        "frontend/src/App.tsx",
+        "frontend/src/api.ts",
+        "frontend/src/assets/hero.png",
+        "frontend/src/assets/react.svg",
+        "frontend/src/assets/vite.svg",
+        "frontend/src/components/Layout.tsx",
+        "frontend/src/components/SummaryPanel.tsx",
+        "frontend/src/index.css",
+        "frontend/src/main.tsx",
+        "frontend/src/pages/HelpPage.tsx",
+        "frontend/src/pages/TasksPage.tsx",
+        "frontend/src/store/tasks.ts"
+      ]
+    }
+  },
+  "app": {
+    "git_commit": "79185d121a5cbcb457e307391dab78577b28d3da",
+    "git_dirty": true
+  },
+  "versions": {
+    "python": "3.9.2",
+    "node": "v22.21.1",
+    "playwright": "Version 1.63.0",
+    "os": "Windows-10-10.0.26100-SP0"
+  },
+  "pairs": [
+    {
+      "variant": "B",
+      "fault": null,
+      "switches": {
+        "backend": {
+          "variant": "B",
+          "fault": null,
+          "reachLogEnabled": false,
+          "reachLog": null
+        },
+        "frontend": {
+          "VITE_STUDYFLOW_VARIANT": "B",
+          "VITE_STUDYFLOW_FAULT": "none"
+        }
+      },
+      "ts": "2026-12-03T00:11:58+09:00"
+    },
+    {
+      "variant": "B",
+      "fault": "F1",
+      "switches": {
+        "backend": {
+          "variant": "B",
+          "fault": "F1",
+          "reachLogEnabled": true,
+          "reachLog": "<root>\\research\\evaluation\\runs\\verify-stage2-B-F1\\reach-B-F1.jsonl"
+        },
+        "frontend": {
+          "VITE_STUDYFLOW_VARIANT": "B",
+          "VITE_STUDYFLOW_FAULT": "F1"
+        }
+      },
+      "ts": "2026-12-03T00:12:56+09:00"
+    }
+  ],
+  "finished_at": "2026-12-03T00:14:39+09:00"
+}

@@ -36,5 +36,6 @@ __pycache__/
 tests/llm-generated/
 # experiment: large Playwright artifacts (trace/video/screenshots)
 research/llm-results/runs/*/pw-artifacts/
+research/evaluation/runs/*/pw-artifacts/
 # experiment: fault reach logs are regenerated per evaluation run
 research/evaluation/**/reach*.jsonl
